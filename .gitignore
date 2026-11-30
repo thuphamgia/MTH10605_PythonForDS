@@ -1,0 +1,23 @@
+# Moi truong ao
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Du lieu va ket qua
+data/
+ket_qua/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Cau hinh cuc bo va thong tin bi mat
+.vscode/
+.env
+.env.*
+
+# Tep tam
+.DS_Store
+Thumbs.db
