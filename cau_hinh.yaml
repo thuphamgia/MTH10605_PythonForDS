@@ -1,0 +1,112 @@
+# Cau hinh du kien. Chua chot cac nguong can du lieu thuc nghiem.
+du_an:
+  ten: "Gia thue phong tro va can ho gan tien ich va dai hoc tai TP.HCM"
+  seed: 20262
+
+duong_dan:
+  tin_dang: data/raw/tin_dang.csv
+  ranh_gioi_quan: data/external/ranh_gioi_quan_2025.json
+  tien_ich: data/external/tien_ich_xung_quanh.json
+  truong_dai_hoc: data/external/truong_dai_hoc_toa_do.json
+  thong_tin_quan_huyen: data/external/thong_tin_quan_huyen.csv
+  mang_luoi_duong: data/external/mang_luoi_duong.graphml
+  interim: data/interim/
+  processed: data/processed/
+  ket_qua: ket_qua/
+  hinh: ket_qua/hinh/
+  bang: ket_qua/bang/
+  tom_tat: ket_qua/tom_tat.json
+
+luoc_do:
+  nguon_tin_dang:
+    # Theo dict tra ve cua ham _ban_ghi trong notebook 0.1 hien tai.
+    cot:
+      - ma_tin
+      - ad_id
+      - ngay_dang
+      - loai_hinh
+      - category
+      - loai_tin
+      - area_v2_truy_van
+      - quan_huyen
+      - phuong_xa
+      - dien_tich_m2
+      - gia_thue_vnd
+      - gia_thue_text
+      - tien_coc_vnd
+      - co_noi_that
+      - tieu_de_tin
+      - mo_ta
+      - latitude
+      - longitude
+      - coordinate_source
+      - coordinate_status
+      - thoi_diem_crawl
+    cot_bat_buoc_du_kien:
+      - ma_tin
+      - ngay_dang
+      - category
+      - gia_thue_vnd
+    kieu_du_kien:
+      ma_tin: chuoi
+      ngay_dang: thoi_gian
+      category: so_nguyen
+      gia_thue_vnd: so
+      dien_tich_m2: so
+      latitude: so
+      longitude: so
+    truong_can_kiem_tra_truoc_nghiem_thu:
+      - ad_id
+      - phuong_xa
+      - tieu_de_tin
+      - mo_ta
+      - latitude
+      - longitude
+    ghi_chu: "Kiem tra nhan dang ca nhan, dia chi va do chi tiet toa do truoc khi chot raw."
+
+lam_sach:
+  gia_thue_vnd:
+    min: null  # TODO: Xac dinh tu phan bo gia thuc te.
+    max: null  # TODO: Xac dinh tu phan bo gia thuc te.
+  dien_tich_m2:
+    min: null  # TODO: Xac dinh tu phan bo dien tich thuc te.
+    max: null  # TODO: Xac dinh tu phan bo dien tich thuc te.
+  gia_tri_thieu: "TODO: Quyet dinh theo y nghia tung cot."
+  ban_ghi_trung: "TODO: Kiem tra ma_tin va noi dung; thong ke truoc khi xu ly."
+
+chuan_hoa:
+  danh_muc: "TODO: Doi chieu ten quan, loai hinh va tien ich giua cac nguon."
+  don_vi_gia: vnd
+  don_vi_dien_tich: m2
+  don_vi_khoang_cach: m
+
+tien_ich:
+  nhom_du_kien:
+    - cua_hang_tien_loi
+    - sieu_thi
+    - cho
+    - nha_thuoc
+    - benh_vien
+  tu_khoa_mo_ta_du_kien: []  # TODO: Chi dung sau khi mo ta da duoc kiem tra an toan.
+
+khoang_cach:
+  ban_kinh_haversine_ban_dau_m: 3000
+  trong_so_dijkstra: length
+  loai_mang: walk
+  mo_rong_ung_vien: "TODO: Tang ban kinh khi khong co ung vien hop le."
+
+phan_tich:
+  nhom_du_kien:
+    - loai_hinh
+    - nhom_tien_ich
+    - nhom_khoang_cach_dai_hoc
+  chi_tieu_du_kien:
+    - gia_thue_vnd
+
+bieu_do:
+  dinh_dang: png
+  dpi: 150
+
+nhat_ky:
+  duong_dan: ket_qua/nhat_ky.log
+  muc: INFO
