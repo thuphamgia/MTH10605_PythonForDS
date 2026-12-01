@@ -1,0 +1,272 @@
+# Quy tắc làm sạch chốt từ EDA notebook 1.0, khảo sát ngày 2026-12-01.
+du_an:
+  ten: "Gia thue phong tro va can ho gan tien ich va dai hoc tai TP.HCM"
+  seed: 20262
+  nhom: "Nhóm 27"
+  thanh_vien:
+    - {mssv: "25280035", ho_ten: "Phùng Hoàng Hữu Phú"}
+    - {mssv: "25280042", ho_ten: "Trần Thanh Sơn"}
+    - {mssv: "25280046", ho_ten: "Phạm Gia Thư"}
+
+duong_dan:
+  tin_dang: data/raw/gia_tro/tin_dang_thue_tro_20261201_070752.csv
+  ranh_gioi_quan: data/external/ranh_gioi_quan_2025.json
+  tien_ich: data/external/tien_ich_xung_quanh.json
+  truong_dai_hoc: data/external/truong_dai_hoc_toa_do.json
+  thong_tin_quan_huyen: data/external/thong_tin_quan_huyen.csv
+  mang_luoi_duong: data/external/mang_luoi_duong.graphml
+  interim: data/interim/
+  processed: data/processed/
+  tin_dang_phan_tich: data/processed/tin_dang_phan_tich.csv
+  ket_qua: ket_qua/
+  hinh: ket_qua/hinh/
+  bang: ket_qua/bang/
+  tom_tat: ket_qua/tom_tat.json
+  nhat_ky: ket_qua/nhat_ky.log
+
+luoc_do:
+  nguon_tin_dang:
+    # Theo dict tra ve cua ham _ban_ghi trong notebook 0.1 hien tai.
+    cot:
+      - ma_tin
+      - ad_id
+      - ngay_dang
+      - loai_hinh
+      - category
+      - loai_tin
+      - area_v2_truy_van
+      - quan_huyen
+      - phuong_xa
+      - dien_tich_m2
+      - gia_thue_vnd
+      - gia_thue_text
+      - tien_coc_vnd
+      - co_noi_that
+      - tieu_de_tin
+      - mo_ta
+      - latitude
+      - longitude
+      - coordinate_source
+      - coordinate_status
+      - thoi_diem_crawl
+    cot_bat_buoc_du_kien:
+      - ma_tin
+      - ngay_dang
+      - category
+      - gia_thue_vnd
+    kieu_du_kien:
+      ma_tin: chuoi
+      ngay_dang: thoi_gian
+      category: so_nguyen
+      gia_thue_vnd: so
+      dien_tich_m2: so
+      latitude: so
+      longitude: so
+    truong_can_kiem_tra_truoc_nghiem_thu:
+      - ad_id
+      - phuong_xa
+      - tieu_de_tin
+      - mo_ta
+      - latitude
+      - longitude
+    ghi_chu: "Kiem tra nhan dang ca nhan, dia chi va do chi tiet toa do truoc khi chot raw."
+
+lam_sach:
+  cot_bat_buoc: [ma_tin, ngay_dang, loai_hinh, quan_huyen, gia_thue_vnd, dien_tich_m2]
+  gia_tri_thieu:
+    ma_tin: loai_dong
+    ad_id: giu_thieu
+    ngay_dang: giu_thieu
+    loai_hinh: giu_thieu
+    category: giu_thieu
+    loai_tin: giu_thieu
+    area_v2_truy_van: giu_thieu
+    quan_huyen: giu_thieu
+    phuong_xa: giu_thieu
+    dien_tich_m2: giu_thieu
+    gia_thue_vnd: giu_thieu
+    gia_thue_text: giu_thieu
+    tien_coc_vnd: giu_thieu
+    co_noi_that: giu_thieu
+    tieu_de_tin: giu_thieu
+    mo_ta: giu_thieu
+    latitude: giu_thieu
+    longitude: giu_thieu
+    coordinate_source: giu_thieu
+    coordinate_status: giu_thieu
+    thoi_diem_crawl: giu_thieu
+  ban_ghi_trung:
+    khoa: ma_tin
+    giu: first
+    trung_toan_dong: bao_cao
+  kieu_so: [gia_thue_vnd, dien_tich_m2, tien_coc_vnd, latitude, longitude]
+  ngay_dang:
+    dinh_dang: epoch_ms
+    mui_gio: UTC
+  gia_thue_vnd:
+    min: 0  # Giá hợp lệ phải > 0; chưa có căn cứ cho trần chung.
+    max: null
+  dien_tich_m2:
+    min: 0  # Diện tích hợp lệ phải > 0; không loại theo P01/P99.
+    max: null
+  ngoai_le:
+    phan_vi_duoi: 0.01
+    phan_vi_tren: 0.99
+    theo: loai_hinh
+    xu_ly: danh_dau_khong_loai
+  toa_do:
+    latitude: [-90, 90]
+    longitude: [-180, 180]
+    ngoai_tphcm: danh_dau_khong_loai
+
+chuan_hoa:
+  quan_huyen:
+    "Huyện Bình Chánh": Binh Chanh
+    "Huyện Cần Giờ": Can Gio
+    "Huyện Củ Chi": Cu Chi
+    "Huyện Hóc Môn": Hoc Mon
+    "Huyện Nhà Bè": Nha Be
+    "Quận 1": Quan 1
+    "Quận 10": Quan 10
+    "Quận 11": Quan 11
+    "Quận 12": Quan 12
+    "Quận 3": Quan 3
+    "Quận 4": Quan 4
+    "Quận 5": Quan 5
+    "Quận 6": Quan 6
+    "Quận 7": Quan 7
+    "Quận 8": Quan 8
+    "Quận Bình Thạnh": Binh Thanh
+    "Quận Bình Tân": Binh Tan
+    "Quận Gò Vấp": Go Vap
+    "Quận Phú Nhuận": Phu Nhuan
+    "Quận Tân Bình": Tan Binh
+    "Quận Tân Phú": Tan Phu
+    "Thành phố Thủ Đức": Thu Duc
+  loai_hinh:
+    "Phòng trọ": Phòng trọ
+    "Căn hộ/Chung cư": Căn hộ/Chung cư
+    "Nhà ở": Nhà ở
+    "phòng trọ": Phòng trọ
+    "căn hộ/chung cư": Căn hộ/Chung cư
+    "nhà ở": Nhà ở
+  danh_muc: "Chỉ ánh xạ các nhãn đã đối chiếu; nhãn chưa biết giữ nguyên để rà soát."
+  don_vi_gia: vnd
+  don_vi_dien_tich: m2
+  don_vi_khoang_cach: m
+
+tien_ich:
+  # Ngưỡng nghiên cứu dự kiến; khoảng cách Haversine là đường chim bay.
+  ban_kinh_m: 500
+  ban_kinh_trai_dat_m: 6371000
+  nhom_osm:
+    - cua_hang_tien_loi
+    - sieu_thi
+    - cho
+    - nha_thuoc
+    - benh_vien
+    - tiem_sua_xe
+  pham_vi_tphcm_xap_xi:
+    lat_min: 10.30
+    lat_max: 11.20
+    lon_min: 106.30
+    lon_max: 107.10
+  phu_dinh: ["không", "chưa", "ko", "k", "0"]
+  nhan_noi_that:
+    "1": 1  # Theo mã furnishing_rent trong project mẫu: đầy đủ.
+    "2": 1  # Cơ bản.
+    "3": 0  # Trống.
+    "đầy đủ": 1
+    "cơ bản": 1
+    "trống": 0
+    "không nội thất": 0
+  dinh_nghia_noi_that_co_ban: >-
+    Có khi mã nội thất là 1/2 hoặc văn bản khẳng định nội thất cơ bản/đầy đủ;
+    không suy từ một thiết bị riêng lẻ. Mã 3 là trống theo project mẫu.
+    Mã và văn bản mâu thuẫn thì chưa xác định.
+  tu_khoa:
+    noi_that_co_ban: ["nội thất", "full đồ", "full nt", "đủ đồ", "furnished"]
+    may_lanh: ["máy lạnh", "điều hòa", "máy điều hòa", "aircon", "đh"]
+    may_giat: ["máy giặt", "máy giặt đồ", "washing machine"]
+    tu_lanh: ["tủ lạnh", "fridge", "refrigerator"]
+    cua_so: ["cửa sổ", "cửa kính", "window"]
+    ban_cong: ["ban công", "balcony", "lô gia", "logia"]
+    wc_rieng: ["wc riêng", "vs riêng", "vệ sinh riêng", "toilet riêng",
+               "wc khép kín", "nhà vệ sinh khép kín"]
+    gac: ["gác", "gác lửng", "gác xép", "mezzanine"]
+  diem_tich_hop:
+    tieu_chi: [noi_that_co_ban, cua_so_hoac_ban_cong, gan_cho_hoac_cua_hang]
+    nhom: {0: toi_thieu, 1: thap, 2: trung_binh, 3: day_du}
+    thieu_thong_tin: chua_xac_dinh
+
+khoang_cach:
+  ban_kinh_haversine_ban_dau_m: 3000
+  trong_so_dijkstra: length
+  loai_mang: walk
+  don_vi: m
+  phuong_phap: da_nguon_tren_do_thi_dao
+  nguong_noi_node_m: 500  # 25 trường đã đo nối node <100 m; chừa biên 5 lần.
+  toa_do_khong_hop_le: giu_thieu_va_ghi_trang_thai
+  khong_co_duong_di: giu_thieu_khong_thay_bang_haversine
+  hoa_khoang_cach: ma_truong_tang_dan
+  mo_rong_ung_vien: "3 km chỉ dùng khảo sát; tìm trường cuối trên toàn mạng."
+
+phan_tich:
+  cau_hoi_1: >-
+    Giá thuê/m² thay đổi thế nào theo mức tích hợp tiện ích được xác nhận,
+    xét riêng phòng trọ và căn hộ/chung cư?
+  cau_hoi_2: >-
+    Khoảng cách đường đi tới cơ sở đại học gần nhất liên hệ thế nào với giá thuê/m²?
+  loai_hinh_nghien_cuu: ["Phòng trọ", "Căn hộ/Chung cư"]
+  moc_khoang_cach_m: [0, 1000, 2000, 3000, 5000]
+  nhan_khoang_cach:
+    - duoi_1km
+    - tu_1_den_duoi_2km
+    - tu_2_den_duoi_3km
+    - tu_3_den_duoi_5km
+    - tu_5km_tro_len
+  nhom_doi_chieu_tien_ich: [2, 3]
+  nhom_doi_chieu_khoang_cach: [duoi_1km, tu_5km_tro_len]
+  mau_nho_can_canh_bao: 30  # Quy ước trình bày, không phải ngưỡng suy luận.
+  chi_tieu: [so_tin, trung_binh, trung_vi, do_lech_chuan, q1, q3, iqr]
+  bang_ket_qua:
+    b1: ket_qua/bang/b1_tong_quan_du_lieu.csv
+    b2: ket_qua/bang/b2_gia_theo_tien_ich.csv
+    b2b: ket_qua/bang/b2b_tieu_chi_tien_ich.csv
+    b3: ket_qua/bang/b3_gia_theo_khoang_cach.csv
+    b4: ket_qua/bang/b4_tuong_quan.csv
+    b5: ket_qua/bang/b5_so_sanh_haversine_dijkstra.csv
+    b6: ket_qua/bang/b6_phan_tich_do_nhay.csv
+    b7: ket_qua/bang/b7_do_phu_thong_tin_tien_ich.csv
+
+hop_nhat:
+  loai_hinh_nghien_cuu: ["Phòng trọ", "Căn hộ/Chung cư"]
+  ma_tin_noi_bo_tien_to: TIN
+  nguyen_tac: >-
+    Chỉ ghép metadata trường bằng ma_truong; các đặc trưng đã tính sẵn giữ
+    một dòng trên mỗi ma_tin. Chỉ xuất CSV sau khi định tuyến GraphML thật.
+
+bieu_do:
+  dinh_dang: png
+  dpi: 200
+  kich_thuoc_hinh: [12, 6.5]
+  chieu_cao_h2: 7.0
+  chieu_cao_h5: 7.0
+  mau_sac: ["#2474a6", "#e57b34", "#8894a7"]
+  font: ["Arial", "DejaVu Sans"]
+  do_rong_cot: 0.36
+  hexbin_luoi: 55
+  hexbin_bang_mau: Blues
+  phan_vi_gioi_han_h3: 0.99
+  nguong_nhan_phan_tram: 8
+  nhan_khoang_cach_ngan: ["<1", "1–<2", "2–<3", "3–<5", "≥5"]
+  ten_tep:
+    h1: h1_gia_theo_tien_ich.png
+    h2: h2_gia_theo_khoang_cach.png
+    h3: h3_tuong_quan_khoang_cach_gia.png
+    h4: h4_so_sanh_haversine_dijkstra.png
+    h5: h5_do_phu_tien_ich.png
+
+nhat_ky:
+  duong_dan: ket_qua/nhat_ky.log
+  muc: INFO

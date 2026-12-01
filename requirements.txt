@@ -1,0 +1,20 @@
+# Dùng trực tiếp trong CLI, module nghiệp vụ, test và notebook.
+numpy==2.5.5
+pandas==3.1.1
+PyYAML==6.0.4
+networkx==3.7
+osmnx==2.2.0
+pyproj==3.8.0
+scipy==1.18.1
+matplotlib==3.11.2
+pillow==13.0.0
+requests==2.34.2
+psutil==7.2.2
+pytest==9.2.0
+ipython==9.19.1
+# Hệ notebook và phụ thuộc địa lý cần để tái lập môi trường hiện tại.
+ipykernel==7.4.0
+nbformat==5.11.1
+notebook==7.6.5
+geopandas==1.2.0
+shapely==2.2.0
